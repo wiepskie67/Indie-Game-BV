@@ -1,7 +1,7 @@
 # Bromkommer - Indie Game BV
 
 ## Klantwens
-klantwens is dat het spel succesvol gedownload kan worden via itch.io, en gespeeld kan worden. We hopen dat mensen hier dan plezier aan beleven als het spel gespeeld wordt.
+De klantwens is dat het spel succesvol gedownload kan worden via itch.io, en gespeeld kan worden. We hopen dat mensen hier dan plezier aan beleven als het spel gespeeld wordt.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/wiepskie67/Indie-Game-BV/issues/10)
