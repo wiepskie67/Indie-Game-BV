@@ -1,18 +1,18 @@
-# Indie-games-BV
-Dit is de repositorey van de bedrijf 
-👍
+# Bromkommer - Indie Game BV
 
-Teamleden:
+## Klantwens
+De klant is niet per se 1 bedrijf of persoon, het zijn namelijk vooral kinderen van 10-12 jaar, die geïnteresseerd zijn in het spelen van een 2d shooter.
 
-- Wytze, Manager
-- Jakub, Chef Product
-- Micha, Chef Marketing
-- Nick, Chef Kwaliteit
+## Hoofdissues
+- [D) Klantvraag en ontwerp](https://github.com/wiepskie67/Indie-Game-BV/issues/10)
+- [E) Bouw en eerste tests](https://github.com/wiepskie67/Indie-Game-BV/issues/11)
+- [I) Verbetering en hertests](https://github.com/wiepskie67/Indie-Game-BV/issues/12)
+- [M) Uitleg en samenwerking](https://github.com/wiepskie67/Indie-Game-BV/issues/13)
 
+## Zo gebruik je het
+1. 
+2. 
 
-Hoofdissues:
-
-- D, Klantvraag en ontwerp, Chef Marketing (https://github.com/wiepskie67/Indie-Game-BV/issues/10)
-- E, Bouw en eerste tests, Manager (https://github.com/wiepskie67/Indie-Game-BV/issues/11)
-- I, Verbetering en hertests, Chef Product (https://github.com/wiepskie67/Indie-Game-BV/issues/12)
-- M, Uitleg en samenwerking, Chef Kwaliteit (https://github.com/wiepskie67/Indie-Game-BV/issues/13)
+## Code en demo
+- 
+- 
