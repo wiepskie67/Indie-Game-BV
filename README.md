@@ -1,7 +1,7 @@
 # Bromkommer - Indie Game BV
 
 ## Klantwens
-De klant is niet per se 1 bedrijf of persoon, het zijn namelijk vooral kinderen van 10-12 jaar, die geïnteresseerd zijn in het spelen van een 2d shooter.
+klantwens is dat het spel succesvol gedownload kan worden via itch.io, en gespeeld kan worden. We hopen dat mensen hier dan plezier aan beleven als het spel gespeeld wordt.
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/wiepskie67/Indie-Game-BV/issues/10)
