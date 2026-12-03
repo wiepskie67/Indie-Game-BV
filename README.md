@@ -10,8 +10,9 @@ De klant is niet per se 1 bedrijf of persoon, het zijn namelijk vooral kinderen 
 - [M) Uitleg en samenwerking](https://github.com/wiepskie67/Indie-Game-BV/issues/13)
 
 ## Zo gebruik je het
-1. 
-2. 
+1. Het spel kan gekocht worden op Itch.io voor €1,49
+2. Het spel kan dan gedownload worden, en gespeeld worden in een venster wat opent
+3. Veel plezier!
 
 ## Code en demo
 - 
