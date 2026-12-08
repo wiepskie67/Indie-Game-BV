@@ -15,5 +15,5 @@ De klantwens is dat het spel succesvol gedownload kan worden via itch.io, en ges
 3. Veel plezier!
 
 ## Code en demo
-- 
+- Link naar de code :https://github.com/wiepskie67/Indie-Game-BV/blob/main/game_root.gd
 - 
