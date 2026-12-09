@@ -1,0 +1,206 @@
+--- a/game_root.gd
++++ b/game_root.gd
+@@ -148 +148 @@
+-	model.screen_size = get_viewport_rect().size
++	model.screen_size = _combat_view_size()
+@@ -565 +565 @@
+-	model.screen_size = get_viewport_rect().size
++	model.screen_size = _combat_view_size()
+@@ -600 +600 @@
+-		model.screen_size = get_viewport_rect().size
++		model.screen_size = _combat_view_size()
+@@ -756 +756 @@
+-	elif event.position.y >= view.y * 0.30:
++	elif event.position.y >= (320.0 if _portrait(view) else view.y * 0.30):
+@@ -1061,0 +1062,2 @@
++	if _portrait(view):
++		return Rect2(view.x * 0.5 - 385.0, view.y - 405.0, 770.0, 166.0)
+@@ -1064,0 +1067,2 @@
++	if _portrait(view):
++		return Rect2(36.0 + float(index) * (view.x - 64.0) / 3.0, view.y - 155.0, (view.x - 108.0) / 3.0, 113.0)
+@@ -1096,0 +1101,2 @@
++	if _portrait(view):
++		return Rect2(view.x - 318.0, view.y - 536.0, 276.0, 148.0)
+@@ -1101,0 +1108,2 @@
++	if _portrait(view):
++		return Rect2(view.x - 193.0, 151.0, 151.0, 147.0)
+@@ -1106,0 +1115,2 @@
++	if _portrait(view):
++		return Rect2(view.x * 0.5 - 390.0, view.y * 0.51, 780.0, 150.0)
+@@ -1109,0 +1120,2 @@
++	if _portrait(view):
++		return Rect2(view.x * 0.5 - 390.0, view.y * 0.75, 780.0, 138.0)
+@@ -1121,0 +1134,2 @@
++	if _portrait(view):
++		return Rect2(view.x * 0.5 - 390.0, view.y * 0.63, 780.0, 138.0)
+@@ -1164,0 +1179,13 @@
++func _portrait(view: Vector2) -> bool:
++	return view.y > view.x
++
++func _camera_scale(view: Vector2) -> float:
++	return 1.65 if _portrait(view) else 1.0
++
++func _combat_view_size() -> Vector2:
++	var view := get_viewport_rect().size
++	return view / _camera_scale(view)
++
++func _scrap_counter_center(view: Vector2) -> Vector2:
++	return Vector2(view.x - 287.0, 226.0) if _portrait(view) else SCRAP_COUNTER_CENTER
++
+@@ -1178,0 +1206 @@
++	_draw_touch_sticks(view)
+@@ -1182 +1210 @@
+-		var height := 198.0 - pow(1.0 - enter, 3.0) * 58.0
++		var height := (582.0 if _portrait(view) else 198.0) - pow(1.0 - enter, 3.0) * 58.0
+@@ -1221,3 +1249,3 @@
+-		_label("CRUMBAGEDDON", Vector2(mid, 111), 58, Color("#fff3c8"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+-		_label("ENDLESS LUNCH BREAK", Vector2(mid, 150), 21, Color("#a8ffdf"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+-		var stage := Vector2(mid, view.y * 0.52)
++		_label("CRUMBAGEDDON", Vector2(mid, 385 if _portrait(view) else 111), 95 if _portrait(view) else 58, Color("#fff3c8"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		_label("ENDLESS LUNCH BREAK", Vector2(mid, 453 if _portrait(view) else 150), 42 if _portrait(view) else 21, Color("#a8ffdf"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		var stage := Vector2(mid, view.y * 0.47 if _portrait(view) else view.y * 0.52)
+@@ -1230,2 +1258,2 @@
+-		_label("BEST WAVE  %d" % model.best_wave, Vector2(mid, 196), 20, Color("#fff0bc"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+-		_draw_button(_menu_start_rect(view), "PLAY ENDLESS", Color("#ffba58"), Color("#38244a"), 31)
++		_label("BEST WAVE  %d" % model.best_wave, Vector2(mid, 530 if _portrait(view) else 196), 38 if _portrait(view) else 20, Color("#fff0bc"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		_draw_button(_menu_start_rect(view), "PLAY ENDLESS", Color("#ffba58"), Color("#38244a"), 54 if _portrait(view) else 31)
+@@ -1248 +1276 @@
+-		_draw_button(_lobby_tab_rect(view, i), tabs[i], Color("#805bb5") if lobby_tab == i else Color("#363159"), Color.WHITE, 17)
++		_draw_button(_lobby_tab_rect(view, i), tabs[i], Color("#805bb5") if lobby_tab == i else Color("#363159"), Color.WHITE, 36 if _portrait(view) else 17)
+@@ -1268 +1296 @@
+-	world_zoom = 1.0
++	world_zoom = _camera_scale(view)
+@@ -1271 +1299 @@
+-		world_zoom = 1.0 + 0.075 * sin(progress * PI)
++		world_zoom *= 1.0 + 0.075 * sin(progress * PI)
+@@ -1322 +1350 @@
+-	_draw_player(camera, view)
++	_draw_player(camera)
+@@ -1905 +1933 @@
+-func _draw_player(camera: Vector2, view: Vector2) -> void:
++func _draw_player(camera: Vector2) -> void:
+@@ -2006,16 +2034,20 @@
+-	if mode == "play" and touch_controls and not paused:
+-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+-		var joystick_center := Vector2(104.0, view.y - 112.0)
+-		if touch_move_index >= 0:
+-			joystick_center = touch_move_origin
+-		draw_circle(joystick_center, 49.0, Color(0.04, 0.08, 0.1, 0.25))
+-		draw_arc(joystick_center, 49.0, 0.0, TAU, 36, Color(0.88, 0.93, 0.83, 0.31), 3.0, true)
+-		var knob := joystick_center + touch_move_axis * 25.0
+-		draw_circle(knob, 21.0, Color(0.95, 0.76, 0.35, 0.34))
+-		draw_arc(knob, 21.0, 0.0, TAU, 28, Color("#ffe9a4", 0.55), 2.0, true)
+-		var aim_center := touch_aim_origin if touch_aim_index >= 0 else Vector2(view.x - 102.0, view.y - 112.0)
+-		draw_circle(aim_center, 43.0, Color(0.04, 0.08, 0.1, 0.25))
+-		draw_arc(aim_center, 43.0, 0.0, TAU, 32, Color("#dff0d6", 0.45), 2.0, true)
+-		draw_circle(aim_center + touch_aim_axis * 25.0, 17.0, Color("#a8e1c9", 0.45))
+-		_label("MOVE", joystick_center + Vector2(0.0, 66.0), 16, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, 100.0)
+-		_label("AIM", aim_center + Vector2(0.0, 62.0), 16, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, 100.0)
++func _draw_touch_sticks(view: Vector2) -> void:
++	if mode != "play" or paused or not (touch_controls or _portrait(view)):
++		return
++	var portrait := _portrait(view)
++	var inset := 170.0 if portrait else 104.0
++	var bottom := 272.0 if portrait else 112.0
++	var radius := 77.0 if portrait else 48.0
++	var move_center := touch_move_origin if touch_move_index >= 0 else Vector2(inset, view.y - bottom)
++	var aim_center := touch_aim_origin if touch_aim_index >= 0 else Vector2(view.x - inset, view.y - bottom)
++	_draw_touch_stick(move_center, touch_move_axis, radius, "MOVE", Color("#ffe39c"), portrait, touch_move_index >= 0)
++	_draw_touch_stick(aim_center, touch_aim_axis, radius, "AIM", Color("#a8e1c9"), portrait, touch_aim_index >= 0)
++
++func _draw_touch_stick(center: Vector2, axis: Vector2, radius: float, title: String, tint: Color, portrait: bool, active: bool) -> void:
++	draw_circle(center + Vector2(0, 5), radius, Color("#131e2c", 0.55))
++	draw_circle(center, radius, Color("#25364b", 0.83 if portrait else 0.46))
++	draw_arc(center, radius, 0.0, TAU, 40, Color(tint, 0.83 if active else 0.48), 4.0, true)
++	var knob := center + axis * radius * 0.48
++	draw_circle(knob, radius * 0.39, Color(tint, 0.88 if active else 0.62))
++	draw_arc(knob, radius * 0.39, PI, TAU, 24, Color("#ffffff", 0.48), 3.0, true)
++	_label(title, center + Vector2(0.0, radius + (38.0 if portrait else 21.0)), 31 if portrait else 16, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, 180.0)
+@@ -2053 +2085,2 @@
+-		var tile := Rect2(view.x - 72.0 - float(visible % 4) * 55.0, 325.0 + floorf(float(visible) * 0.25) * 65.0, 49, 58)
++		var top := 485.0 if _portrait(view) else 325.0
++		var tile := Rect2(view.x - 72.0 - float(visible % 4) * 55.0, top + floorf(float(visible) * 0.25) * 65.0, 49, 58)
+@@ -2156 +2189 @@
+-		var target := SCRAP_COUNTER_CENTER if scrap_pickup else xp_target
++		var target := _scrap_counter_center(get_viewport_rect().size) if scrap_pickup else xp_target
+@@ -2177,0 +2211,3 @@
++	if _portrait(view):
++		_draw_portrait_hud(view)
++		return
+@@ -2226,0 +2263,46 @@
++func _draw_portrait_hud(view: Vector2) -> void:
++	var ink := Color("#20273c", 0.96)
++	var cream := Color("#fff2cf")
++	var mint := Color("#a8e1c9")
++	var gold := Color("#ffd179")
++	var mid := view.x * 0.5
++	var seconds := int(run_elapsed)
++	_draw_panel(Rect2(36, 34, view.x - 72, 96), ink, gold, 4)
++	_label("WAVE %02d" % model.wave, Vector2(62, 96), 47, gold)
++	_label("%02d:%02d" % [floori(seconds / 60.0), seconds % 60], Vector2(mid, 96), 43, cream, HORIZONTAL_ALIGNMENT_CENTER, 230)
++	_label("%d LEFT" % int(round(hud_remaining_smooth)), Vector2(view.x - 64, 96), 44, Color("#ffb998"), HORIZONTAL_ALIGNMENT_RIGHT, 310)
++	_draw_panel(Rect2(36, 151, view.x - 250, 147), ink, Color("#8ab6a9"), 4)
++	_label("HP  %d / %d" % [int(round(hud_health_smooth)), int(model.player_max_health)], Vector2(65, 209), 43, cream)
++	_draw_bar(Rect2(63, 234, view.x - 420, 33), hud_health_smooth / maxf(1.0, float(model.player_max_health)), Color("#ff736b"))
++	var scrap := _scrap_counter_center(view)
++	_draw_icon(SCRAP_SPRITE, scrap, Vector2.ONE * (58.0 + 8.0 * scrap_counter_flash))
++	_draw_counter_impact(scrap, gold, scrap_counter_flash)
++	_label(str(int(round(hud_scrap_smooth))), scrap + Vector2(0, 57), 35, gold, HORIZONTAL_ALIGNMENT_CENTER, 110)
++	var pause_rect := _pause_button_rect(view)
++	_draw_button(pause_rect, "", Color("#465675"), cream, 32)
++	var pause_center := pause_rect.get_center()
++	draw_rect(Rect2(pause_center + Vector2(-23, -29), Vector2(15, 58)), cream)
++	draw_rect(Rect2(pause_center + Vector2(8, -29), Vector2(15, 58)), cream)
++
++	var xp_rect := Rect2(66, view.y - 89, view.x - 132, 31)
++	_draw_panel(Rect2(36, view.y - 148, view.x - 72, 121), ink, mint, 4)
++	var ratio := clampf(hud_xp_smooth / maxf(1.0, float(model.xp_goal)), 0.0, 1.0)
++	_draw_bar(xp_rect, ratio, Color("#7ed7a2").lerp(XP_ORB_COLORS[xp_landing_tier], xp_counter_flash))
++	var xp_target := Vector2(lerpf(xp_rect.position.x, xp_rect.end.x, ratio), xp_rect.get_center().y)
++	_draw_counter_impact(xp_target, XP_ORB_COLORS[xp_landing_tier], xp_counter_flash)
++	_draw_pickup_flights(xp_target)
++	if level_burst > 0.0:
++		_draw_level_burst(view, xp_rect)
++	_label("LV %d" % model.level, Vector2(67, xp_rect.position.y - 14), 34, mint)
++	_label("XP %d / %d" % [int(round(hud_xp_smooth)), model.xp_goal], Vector2(view.x - 65, xp_rect.position.y - 14), 34, cream, HORIZONTAL_ALIGNMENT_RIGHT, 420)
++	if mode == "play" and not paused:
++		var dash_ready: bool = model.dash_cooldown <= 0.0
++		_draw_button(_dash_button_rect(view), "DASH" if dash_ready else "%.1f s" % model.dash_cooldown, Color("#f1aa4f") if dash_ready else Color("#4c5369"), ink if dash_ready else cream, 49)
++	_draw_minimap(view)
++	_draw_supply_arrow(view)
++	_draw_supply_effects(view)
++	if wave_clear_flash > 0.0:
++		_draw_badge(Rect2(mid - 320.0, 495, 640, 64), "WAVE CLEAR  •  +%d SCRAP" % wave_clear_scrap, Color("#356d5c"), cream, 34)
++	elif model.event_flash > 0.0:
++		_draw_badge(Rect2(mid - 330.0, 495, 660, 64), model.last_event_message, Color("#367c68"), cream, 30)
++
+@@ -2563 +2645 @@
+-	var frame := Rect2(view.x - 202.0, 214.0 if touch_controls else 190.0, 180.0, 122.0)
++	var frame := Rect2(view.x - 265.0, 315.0, 223.0, 153.0) if _portrait(view) else Rect2(view.x - 202.0, 214.0 if touch_controls else 190.0, 180.0, 122.0)
+@@ -2569,3 +2651,4 @@
+-	var camera_origin: Vector2 = model.player_position - view * 0.5
+-	var view_min := _map_world_to_minimap(camera_origin, map_rect)
+-	var view_max := _map_world_to_minimap(camera_origin + view, map_rect)
++	var world_view := view / _camera_scale(view)
++	var visible_origin: Vector2 = model.player_position - world_view * 0.5
++	var view_min := _map_world_to_minimap(visible_origin, map_rect)
++	var view_max := _map_world_to_minimap(visible_origin + world_view, map_rect)
+@@ -2618,2 +2701 @@
+-	var camera_origin: Vector2 = model.player_position - view * 0.5
+-	var target := location - camera_origin
++	var target: Vector2 = view * 0.5 + (location - model.player_position) * _camera_scale(view)
+@@ -2651,4 +2733,4 @@
+-	_label("TAKE A BREATHER", Vector2(view.x * 0.5, view.y * 0.40), 35, Color("#fff0c5"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+-	_draw_button(_pause_resume_rect(view), "BACK TO THE BONK ZONE", Color("#e6b951"), Color("#30291d"), 18)
+-	_draw_button(_pause_settings_rect(view), "JUICE SETTINGS", Color("#4b7572"), Color("#f1ead1"), 15)
+-	_draw_button(_pause_title_rect(view), "RETURN TO LOADOUT", Color("#465956"), Color("#f1ead1"), 15)
++	_label("TAKE A BREATHER", Vector2(view.x * 0.5, view.y * 0.40), 65 if _portrait(view) else 35, Color("#fff0c5"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++	_draw_button(_pause_resume_rect(view), "BACK TO THE BONK ZONE", Color("#e6b951"), Color("#30291d"), 44 if _portrait(view) else 18)
++	_draw_button(_pause_settings_rect(view), "JUICE SETTINGS", Color("#4b7572"), Color("#f1ead1"), 38 if _portrait(view) else 15)
++	_draw_button(_pause_title_rect(view), "RETURN TO LOADOUT", Color("#465956"), Color("#f1ead1"), 38 if _portrait(view) else 15)
+@@ -2870 +2952 @@
+-	if _debug_launcher_rect().has_point(point):
++	if not _portrait(get_viewport_rect().size) and _debug_launcher_rect().has_point(point):
+@@ -2934,0 +3017,2 @@
++		if _portrait(view):
++			return
