@@ -16,4 +16,4 @@ De klantwens is dat het spel succesvol gedownload kan worden via itch.io, en ges
 
 ## Code en demo
 - Link naar de code :https://github.com/wiepskie67/Indie-Game-BV/blob/main/game_root.gd
-- Link naar de demo: file:///home/chronos/u-abff0ec43b14021b0cf333fe6b5ea42fcb97deb2/MyFiles/Downloads/Bromkommer%20%E2%80%93%20Demo%20(1).html
+- Link naar de demo: https://wiepskie67.github.io/Indie-Game-BV/crumbageddon-web/
