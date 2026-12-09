@@ -90,31 +90,6 @@ body {
 	text-align: center;
 	z-index: 1;
 }
-#phone-guide[hidden] { display: none; }
-#phone-guide {
-	position: fixed;
-	inset: 0;
-	z-index: 3;
-	display: grid;
-	place-items: center;
-	overflow: auto;
-	background: #17233a;
-	color: #fff0cf;
-	font: 1rem/1.5 system-ui, sans-serif;
-	text-align: center;
-}
-#phone-guide section { max-width: 24rem; padding: 1.5rem; }
-#phone-guide h1 { margin: 0 0 .5rem; font-size: 1.65rem; }
-#phone-guide button {
-	min-height: 48px;
-	padding: .6rem 1rem;
-	border: 2px solid #fff0cf;
-	border-radius: 12px;
-	background: #f1bf59;
-	color: #17233a;
-	font: inherit;
-	font-weight: 700;
-}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -125,14 +100,6 @@ body {
 			Your browser does not support the canvas tag.
 		</canvas>
 
-		<div id="phone-guide" hidden>
-			<section aria-labelledby="phone-guide-title">
-				<h1 id="phone-guide-title">Turn your phone sideways</h1>
-				<p>Drag on the left to move. Your tool fires automatically. Drag on the right to aim or tap Dash to dodge.</p>
-				<button type="button" id="phone-guide-dismiss">Play in portrait</button>
-			</section>
-		</div>
-		<script src="mobile.js" defer></script>
 		<noscript>
 			Your browser does not support JavaScript.
 		</noscript>
@@ -145,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":506508,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":509820,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

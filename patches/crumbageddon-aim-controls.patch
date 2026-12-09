@@ -1,0 +1,126 @@
+--- a/game_root.gd
++++ b/game_root.gd
+@@ -667 +667 @@
+-		return (mouse_position - get_viewport_rect().size * 0.5).limit_length(1.0)
++		return (mouse_position - get_viewport_rect().size * 0.5).normalized()
+@@ -723 +723,2 @@
+-	var strength := clampf((offset.length() - 9.0) / 53.0, 0.0, 1.0)
++	var radius := _touch_stick_radius(get_viewport_rect().size)
++	var strength := clampf((offset.length() - radius * 0.14) / (radius * 0.72), 0.0, 1.0)
+@@ -1102 +1103 @@
+-		return Rect2(view.x - 318.0, view.y - 536.0, 276.0, 148.0)
++		return Rect2(view.x - 318.0, view.y - 613.0, 276.0, 148.0)
+@@ -1104 +1105 @@
+-		return Rect2(view.x - 134.0, view.y - 262.0, 104.0, 88.0)
++		return Rect2(view.x - 244.0, view.y - 208.0, 104.0, 88.0)
+@@ -2033,0 +2035,3 @@
++func _touch_stick_radius(view: Vector2) -> float:
++	return 120.0 if _portrait(view) else 70.0
++
+@@ -2038,3 +2042,3 @@
+-	var inset := 170.0 if portrait else 104.0
+-	var bottom := 272.0 if portrait else 112.0
+-	var radius := 77.0 if portrait else 48.0
++	var inset := 185.0 if portrait else 110.0
++	var bottom := 322.0 if portrait else 138.0
++	var radius := _touch_stick_radius(view)
+@@ -2044 +2048 @@
+-	_draw_touch_stick(aim_center, touch_aim_axis, radius, "AIM", Color("#a8e1c9"), portrait, touch_aim_index >= 0)
++	_draw_touch_stick(aim_center, touch_aim_axis, radius, "AIM / FIRE", Color("#a8e1c9"), portrait, touch_aim_axis.length_squared() > Model.AIM_DEADZONE_SQUARED)
+@@ -2053 +2057 @@
+-	_label(title, center + Vector2(0.0, radius + (38.0 if portrait else 21.0)), 31 if portrait else 16, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, 180.0)
++	_label(title, center + Vector2(0.0, radius + (38.0 if portrait else 21.0)), 31 if portrait else 16, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, radius * 2.4)
+@@ -2262 +2266 @@
+-		_label("AUTO-FIRE  •  HOLD RIGHT MOUSE TO AIM", Vector2(view.x - 26.0, view.y - 22.0), 11, Color("#a9b5aa"), HORIZONTAL_ALIGNMENT_RIGHT, 370.0)
++		_label("HOLD RIGHT MOUSE TO AIM AND FIRE", Vector2(view.x - 26.0, view.y - 22.0), 11, Color("#a9b5aa"), HORIZONTAL_ALIGNMENT_RIGHT, 370.0)
+@@ -2884 +2888 @@
+-	if manual.length_squared() > 0.04:
++	if manual.length_squared() > Model.AIM_DEADZONE_SQUARED:
+@@ -2886,11 +2890 @@
+-	var best_direction: Vector2 = model.movement_facing
+-	var best_distance := INF
+-	for enemy in model.enemies:
+-		if enemy["state"] == "warning":
+-			continue
+-		var offset: Vector2 = enemy["pos"] - model.player_position
+-		var distance := offset.length_squared()
+-		if distance < best_distance:
+-			best_distance = distance
+-			best_direction = offset.normalized()
+-	return best_direction
++	return model.movement_facing
+--- a/run_model.gd
++++ b/run_model.gd
+@@ -741,0 +742,2 @@
++const AIM_DEADZONE_SQUARED := 0.04
++
+@@ -742,0 +745,2 @@
++	var aiming := manual_aim.length_squared() > AIM_DEADZONE_SQUARED
++	var direction := manual_aim.normalized() if aiming else Vector2.ZERO
+@@ -747,2 +751,2 @@
+-		weapon["cooldown_left"] = float(weapon["cooldown_left"]) - dt
+-		if float(weapon["cooldown_left"]) > 0.0:
++		weapon["cooldown_left"] = maxf(0.0, float(weapon["cooldown_left"]) - dt)
++		if not aiming or float(weapon["cooldown_left"]) > 0.0:
+@@ -751 +754,0 @@
+-		var reach := float(weapon["range"])
+@@ -753,19 +755,0 @@
+-		var target_index := _closest_enemy(reach if melee or kind == "zap" else reach + 35.0)
+-		var intercept := Vector2.ZERO
+-		if melee:
+-			var nearest := reach * reach
+-			for incoming in enemy_projectiles:
+-				var offset: Vector2 = incoming["pos"] - player_position
+-				if not incoming["reflected"] and offset.dot(incoming["velocity"]) < 0.0 and offset.length_squared() < nearest:
+-					nearest = offset.length_squared()
+-					intercept = offset.normalized()
+-		if kind != "mine" and target_index < 0 and intercept == Vector2.ZERO:
+-			weapon["cooldown_left"] = 0.12
+-			continue
+-		var direction := movement_facing
+-		if manual_aim.length_squared() > 0.04:
+-			direction = manual_aim.normalized()
+-		elif intercept != Vector2.ZERO:
+-			direction = intercept
+-		elif target_index >= 0:
+-			direction = (enemies[target_index]["pos"] - player_position).normalized()
+@@ -781,19 +765,4 @@
+-			var main_target_id := -1
+-			var main_is_boss := false
+-			if target_index >= 0:
+-				main_target_id = int(enemies[target_index]["uid"])
+-				main_is_boss = str(enemies[target_index]["kind"]) == "roastboss"
+-			if int(weapon["nailgun_copies"]) > 0 and not main_is_boss:
+-				var excluded_target := main_target_id
+-				for copy_index in range(int(weapon["nailgun_copies"])):
+-					var extra_target := _closest_enemy(float(weapon["range"]) + 150.0, excluded_target, true)
+-					if extra_target < 0:
+-						break
+-					var copy_anchor := nail_copy_anchor(player_position, direction, copy_index)
+-					var extra_direction: Vector2 = (enemies[extra_target]["pos"] - copy_anchor).normalized()
+-					weapon["copy_aims"].append(extra_direction)
+-					var copy_muzzle := copy_anchor + extra_direction * (NAIL_ART_MUZZLE.length() * NAIL_COPY_SIZE - NAIL_RECOIL * 0.45)
+-					for nail_index in range(count):
+-						var extra_angle := extra_direction.angle() + rng.randf_range(-0.035, 0.035)
+-						_spawn_projectile(weapon, Vector2.from_angle(extra_angle), false, copy_muzzle)
+-					excluded_target = int(enemies[extra_target]["uid"])
++			if int(weapon["nailgun_copies"]) > 0:
++				var target_index := _closest_enemy(float(weapon["range"]) + 35.0)
++				if target_index < 0 or str(enemies[target_index]["kind"]) != "roastboss":
++					_fire_nail_copies(weapon, direction, count, target_index)
+@@ -835,0 +805,15 @@
++
++func _fire_nail_copies(weapon: Dictionary, direction: Vector2, count: int, target_index: int) -> void:
++	var excluded_target := int(enemies[target_index]["uid"]) if target_index >= 0 else -1
++	for copy_index in range(int(weapon["nailgun_copies"])):
++		var extra_target := _closest_enemy(float(weapon["range"]) + 150.0, excluded_target, true)
++		if extra_target < 0:
++			break
++		var copy_anchor := nail_copy_anchor(player_position, direction, copy_index)
++		var extra_direction: Vector2 = (enemies[extra_target]["pos"] - copy_anchor).normalized()
++		weapon["copy_aims"].append(extra_direction)
++		var copy_muzzle := copy_anchor + extra_direction * (NAIL_ART_MUZZLE.length() * NAIL_COPY_SIZE - NAIL_RECOIL * 0.45)
++		for nail_index in range(count):
++			var extra_angle := extra_direction.angle() + rng.randf_range(-0.035, 0.035)
++			_spawn_projectile(weapon, Vector2.from_angle(extra_angle), false, copy_muzzle)
++		excluded_target = int(enemies[extra_target]["uid"])
