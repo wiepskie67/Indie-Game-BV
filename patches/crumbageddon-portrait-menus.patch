@@ -1,0 +1,367 @@
+--- a/game_root.gd
++++ b/game_root.gd
+@@ -847,2 +847,2 @@
+-		for card_index in range(3):
+-			if _upgrade_card_rect(view, card_index).has_point(point):
++		for card_index in range(model.offer_cards.size()):
++			if (_portrait_offer_buy(_upgrade_card_rect(view, card_index)) if _portrait(view) else _upgrade_card_rect(view, card_index)).has_point(point):
+@@ -871 +871 @@
+-			if _shop_card_rect(view, index).has_point(point):
++			if (_portrait_offer_buy(_shop_card_rect(view, index)) if _portrait(view) else _shop_card_rect(view, index)).has_point(point):
+@@ -1073,0 +1074,2 @@
++	if _portrait(view):
++		return Rect2(view.x * 0.5 + (180.0 if right else -312.0), view.y - 319, 132, 112)
+@@ -1076,0 +1079,2 @@
++	if _portrait(view):
++		return Rect2(70, view.y - 405, view.x - 140, 155)
+@@ -1079,0 +1084,2 @@
++	if _portrait(view):
++		return _portrait_tool_rect(view, index)
+@@ -1084,0 +1091,2 @@
++	if _portrait(view):
++		return Rect2(44, view.y - 167, (view.x - 112) * 0.41, 126)
+@@ -1087,0 +1096,2 @@
++	if _portrait(view):
++		return Rect2(_reroll_rect(view).end.x + 24, view.y - 167, (view.x - 112) * 0.59, 126)
+@@ -1090,0 +1101,2 @@
++	if _portrait(view):
++		return _portrait_offer_rect(view, index)
+@@ -1096,0 +1109,2 @@
++	if _portrait(view):
++		return Rect2(44, view.y - 167, view.x - 88, 126)
+@@ -1125,0 +1140,2 @@
++	if _portrait(view):
++		return Rect2(88, view.y * 0.60, view.x - 176, 132)
+@@ -1128,0 +1145,2 @@
++	if _portrait(view):
++		return Rect2(88, view.y * 0.60 + 164, view.x - 176, 120)
+@@ -1131,0 +1150,2 @@
++	if _portrait(view):
++		return Rect2(view.x - 350, 36, 306, 108)
+@@ -1139,0 +1160,2 @@
++	if _portrait(view):
++		return Rect2(42, view.y * 0.5 - 545, view.x - 84, 1090)
+@@ -1142,0 +1165,2 @@
++	if _portrait(view):
++		return Rect2(87, _settings_panel_rect(view).end.y - 146, view.x - 174, 106)
+@@ -1145,0 +1170,2 @@
++	if _portrait(view):
++		return Rect2(view.x - 378, _settings_panel_rect(view).position.y + 180 + 196 * index, 126, 118)
+@@ -1148,0 +1175,2 @@
++	if _portrait(view):
++		return Rect2(view.x - 213, _settings_panel_rect(view).position.y + 180 + 196 * index, 126, 118)
+@@ -1151,0 +1180,2 @@
++	if _portrait(view):
++		return Rect2(87, _settings_panel_rect(view).end.y - 280, view.x - 174, 106)
+@@ -1154,0 +1185,2 @@
++	if _portrait(view):
++		return _portrait_offer_rect(view, index)
+@@ -1160,0 +1193,2 @@
++	if _portrait(view):
++		return _portrait_upgrade_tab(view, index)
+@@ -1244 +1278 @@
+-	var wallet := Rect2(27, 35, 205, 52)
++	var wallet := Rect2(44, 36, 350, 108) if _portrait(view) else Rect2(27, 35, 205, 52)
+@@ -1246,3 +1280,3 @@
+-	_draw_icon(SCRAP_SPRITE, wallet.position + Vector2(26, 26), Vector2(31, 31))
+-	_label("%d SCRAP" % model.banked_scrap, wallet.position + Vector2(54, 33), 19, Color("#ffe8a2"))
+-	_draw_button(_settings_title_rect(view), "SETTINGS", Color("#504a8e"), Color.WHITE, 15)
++	_draw_icon(SCRAP_SPRITE, wallet.position + (Vector2(54, 54) if _portrait(view) else Vector2(26, 26)), Vector2.ONE * (58 if _portrait(view) else 31))
++	_label("%d SCRAP" % model.banked_scrap, wallet.position + (Vector2(100, 67) if _portrait(view) else Vector2(54, 33)), 38 if _portrait(view) else 19, Color("#ffe8a2"))
++	_draw_button(_settings_title_rect(view), "SETTINGS", Color("#504a8e"), Color.WHITE, 38 if _portrait(view) else 15)
+@@ -1262 +1296 @@
+-		_label("TOOLBOX", Vector2(mid, 117), 51, Color("#fff3ca"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		_label("TOOLBOX", Vector2(mid, 248 if _portrait(view) else 117), 72 if _portrait(view) else 51, Color("#fff3ca"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+@@ -1265,3 +1299,3 @@
+-		_draw_button(_page_rect(view, false), "<", Color("#544888"), Color.WHITE, 24)
+-		_draw_button(_page_rect(view, true), ">", Color("#544888"), Color.WHITE, 24)
+-		_label("%d / 2" % (kit_page + 1), Vector2(mid, view.y - 138), 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 100)
++		_draw_button(_page_rect(view, false), "<", Color("#544888"), Color.WHITE, 54 if _portrait(view) else 24)
++		_draw_button(_page_rect(view, true), ">", Color("#544888"), Color.WHITE, 54 if _portrait(view) else 24)
++		_label("%d / 2" % (kit_page + 1), Vector2(mid, view.y - (248.0 if _portrait(view) else 138.0)), 42 if _portrait(view) else 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 100)
+@@ -1269 +1303 @@
+-		_label("WORKSHOP", Vector2(mid, 123), 52, Color("#fff3ca"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		_label("WORKSHOP", Vector2(mid, 248 if _portrait(view) else 123), 72 if _portrait(view) else 52, Color("#fff3ca"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+@@ -1273,2 +1307,2 @@
+-		_draw_button(armory, "+5%% DAMAGE   •   %d SCRAP" % model.upgrade_cost(cost) if cost > 0 else "MAX RANK", Color("#ffb963"), Color("#36244b"), 23)
+-		_label("PERMANENT DAMAGE  +%d%%" % model.permanent_damage_percent(), Vector2(mid, armory.position.y - 22), 18, Color("#dbfff0"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
++		_draw_button(armory, "+5%% DAMAGE   •   %d SCRAP" % model.upgrade_cost(cost) if cost > 0 else "MAX RANK", Color("#ffb963"), Color("#36244b"), 48 if _portrait(view) else 23)
++		_label("PERMANENT DAMAGE  +%d%%" % model.permanent_damage_percent(), Vector2(mid, armory.position.y - 34), 38 if _portrait(view) else 18, Color("#dbfff0"), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+@@ -1279,0 +1314,3 @@
++	if _portrait(view):
++		_draw_portrait_tool(view, index)
++		return
+@@ -2089,2 +2126,4 @@
+-		var top := 485.0 if _portrait(view) else 325.0
+-		var tile := Rect2(view.x - 72.0 - float(visible % 4) * 55.0, top + floorf(float(visible) * 0.25) * 65.0, 49, 58)
++		var portrait := _portrait(view)
++		var tile := Rect2(view.x - 72.0 - float(visible % 4) * 55.0, 325.0 + floorf(float(visible) * 0.25) * 65.0, 49, 58)
++		if portrait:
++			tile = Rect2(44.0 + float(visible % 6) * 142.0, 327.0 + floorf(float(visible) / 6.0) * 94.0, 132, 84)
+@@ -2095 +2134 @@
+-		var icon := tile.position + Vector2(24.5, 23)
++		var icon := tile.position + (Vector2(24, 39) if portrait else Vector2(24.5, 23))
+@@ -2097,2 +2136,6 @@
+-		_label(str(data[0]), Vector2(icon.x, tile.end.y - 17), 9, accent, HORIZONTAL_ALIGNMENT_CENTER, 47)
+-		_label("%ds" % ceili(left), Vector2(icon.x, tile.end.y - 5), 10, Color("#fff3da"), HORIZONTAL_ALIGNMENT_CENTER, 47)
++		if portrait:
++			_label(str(data[0]), tile.position + Vector2(48, 34), 21, accent)
++			_label("%ds" % ceili(left), tile.position + Vector2(48, 65), 28, Color("#fff3da"))
++		else:
++			_label(str(data[0]), Vector2(icon.x, tile.end.y - 17), 9, accent, HORIZONTAL_ALIGNMENT_CENTER, 47)
++			_label("%ds" % ceili(left), Vector2(icon.x, tile.end.y - 5), 10, Color("#fff3da"), HORIZONTAL_ALIGNMENT_CENTER, 47)
+@@ -2313,0 +2357,3 @@
++	if _portrait(view):
++		_draw_portrait_upgrade(view)
++		return
+@@ -2394,4 +2440,4 @@
+-	var damage_text := "DAMAGE   %.0f" % damage if is_equal_approx(damage, damage_after) else "DAMAGE   %.0f → %.0f" % [damage, damage_after]
+-	var reload_text := "RELOAD   %.2f s" % reload_time if is_equal_approx(reload_time, reload_after) else "RELOAD   %.2f → %.2f s" % [reload_time, reload_after]
+-	var reach_text := "REACH   %.0f" % reach if is_equal_approx(reach, reach_after) else "REACH   %.0f → %.0f" % [reach, reach_after]
+-	var crit_text := "CRIT   %d%%" % int(round(crit * 100.0)) if is_equal_approx(crit, crit_after) else "CRIT   %d%% → %d%%" % [int(round(crit * 100.0)), int(round(crit_after * 100.0))]
++	var damage_text := "DAMAGE   %.0f" % damage if is_equal_approx(damage, damage_after) else "DAMAGE   %.0f > %.0f" % [damage, damage_after]
++	var reload_text := "RELOAD   %.2f s" % reload_time if is_equal_approx(reload_time, reload_after) else "RELOAD   %.2f > %.2f s" % [reload_time, reload_after]
++	var reach_text := "REACH   %.0f" % reach if is_equal_approx(reach, reach_after) else "REACH   %.0f > %.0f" % [reach, reach_after]
++	var crit_text := "CRIT   %d%%" % int(round(crit * 100.0)) if is_equal_approx(crit, crit_after) else "CRIT   %d%% > %d%%" % [int(round(crit * 100.0)), int(round(crit_after * 100.0))]
+@@ -2408 +2454 @@
+-		_label("NAIL GUNS   %d → %d" % [1 + int(weapon["nailgun_copies"]), 1 + int(weapon["nailgun_copies"]) + int(hovered_card["amount"])], Vector2(214.0, 507.0), 12, preview_color)
++		_label("NAIL GUNS   %d > %d" % [1 + int(weapon["nailgun_copies"]), 1 + int(weapon["nailgun_copies"]) + int(hovered_card["amount"])], Vector2(214.0, 507.0), 12, preview_color)
+@@ -2410 +2456 @@
+-		_label("BURST   %d → %d" % [burst, burst_after] if burst_after != burst else "BURST   %d" % burst, Vector2(214.0, 507.0), 13, preview_color if hover_stat == "pellets" else Color("#fff0c8"))
++		_label("BURST   %d > %d" % [burst, burst_after] if burst_after != burst else "BURST   %d" % burst, Vector2(214.0, 507.0), 13, preview_color if hover_stat == "pellets" else Color("#fff0c8"))
+@@ -2412 +2458 @@
+-			_label("SCREEN EDGE BOUNCES  %d → %d" % [int(weapon["screen_bounces"]), int(weapon["screen_bounces"]) + int(hovered_card["amount"])], Vector2(214.0, 529.0), 11, preview_color)
++			_label("SCREEN EDGE BOUNCES  %d > %d" % [int(weapon["screen_bounces"]), int(weapon["screen_bounces"]) + int(hovered_card["amount"])], Vector2(214.0, 529.0), 11, preview_color)
+@@ -2414 +2460 @@
+-			_label("RICOCHET   %d → %d" % [ricochet, ricochet_after] if ricochet_after != ricochet else "RICOCHET   %d" % ricochet, Vector2(214.0, 529.0), 13, preview_color if hover_stat == "ricochet" else Color("#fff0c8"))
++			_label("RICOCHET   %d > %d" % [ricochet, ricochet_after] if ricochet_after != ricochet else "RICOCHET   %d" % ricochet, Vector2(214.0, 529.0), 13, preview_color if hover_stat == "ricochet" else Color("#fff0c8"))
+@@ -2545,5 +2591,5 @@
+-	_label("HEALTH   %.0f → %.0f" % [model.player_max_health, hp_after] if hp_after != model.player_max_health else "HEALTH   %.0f" % model.player_max_health, Vector2(74.0, 507.0), 13, preview if stat in ["max_health", "tank"] else base)
+-	_label("MOVE   %.0f → %.0f" % [speed_before, speed_after] if speed_after != speed_before else "MOVE   %.0f" % speed_before, Vector2(74.0, 529.0), 13, preview if stat == "move_speed" else base)
+-	_label("PICKUP REACH   %.0f → %.0f" % [model.player_pickup_range, pickup_after] if pickup_after != model.player_pickup_range else "PICKUP REACH   %.0f" % model.player_pickup_range, Vector2(74.0, 551.0), 12, preview if stat == "pickup_range" else base)
+-	_label("ARMOR   %d%%" % int(round(model.player_damage_reduction * 100.0)) if is_equal_approx(armor_after, model.player_damage_reduction) else "ARMOR   %d%% → %d%%" % [int(round(model.player_damage_reduction * 100.0)), int(round(armor_after * 100.0))], Vector2(214.0, 507.0), 12, preview if stat in ["armor", "tank"] else base)
+-	_label("TOOL DMG   %d%%" % int(round(model.player_damage_bonus * 100.0)) if is_equal_approx(damage_after, model.player_damage_bonus) else "TOOL DMG   %d%% → %d%%" % [int(round(model.player_damage_bonus * 100.0)), int(round(damage_after * 100.0))], Vector2(214.0, 529.0), 12, preview if stat == "damage_mult" else base)
++	_label("HEALTH   %.0f > %.0f" % [model.player_max_health, hp_after] if hp_after != model.player_max_health else "HEALTH   %.0f" % model.player_max_health, Vector2(74.0, 507.0), 13, preview if stat in ["max_health", "tank"] else base)
++	_label("MOVE   %.0f > %.0f" % [speed_before, speed_after] if speed_after != speed_before else "MOVE   %.0f" % speed_before, Vector2(74.0, 529.0), 13, preview if stat == "move_speed" else base)
++	_label("PICKUP REACH   %.0f > %.0f" % [model.player_pickup_range, pickup_after] if pickup_after != model.player_pickup_range else "PICKUP REACH   %.0f" % model.player_pickup_range, Vector2(74.0, 551.0), 12, preview if stat == "pickup_range" else base)
++	_label("ARMOR   %d%%" % int(round(model.player_damage_reduction * 100.0)) if is_equal_approx(armor_after, model.player_damage_reduction) else "ARMOR   %d%% > %d%%" % [int(round(model.player_damage_reduction * 100.0)), int(round(armor_after * 100.0))], Vector2(214.0, 507.0), 12, preview if stat in ["armor", "tank"] else base)
++	_label("TOOL DMG   %d%%" % int(round(model.player_damage_bonus * 100.0)) if is_equal_approx(damage_after, model.player_damage_bonus) else "TOOL DMG   %d%% > %d%%" % [int(round(model.player_damage_bonus * 100.0)), int(round(damage_after * 100.0))], Vector2(214.0, 529.0), 12, preview if stat == "damage_mult" else base)
+@@ -2559 +2605 @@
+-			return "MAX HP  %.0f  →  %.0f" % [model.player_max_health, model.player_max_health + amount]
++			return "MAX HP  %.0f  >  %.0f" % [model.player_max_health, model.player_max_health + amount]
+@@ -2563 +2609 @@
+-			return "MOVE SPEED  %.0f  →  %.0f" % [current_speed, next_speed]
++			return "MOVE SPEED  %.0f  >  %.0f" % [current_speed, next_speed]
+@@ -2565 +2611 @@
+-			return "PICKUP REACH  %.0f  →  %.0f" % [model.player_pickup_range, model.player_pickup_range * (1.0 + amount)]
++			return "PICKUP REACH  %.0f  >  %.0f" % [model.player_pickup_range, model.player_pickup_range * (1.0 + amount)]
+@@ -2567 +2613 @@
+-			return "DAMAGE TAKEN  %d%%  →  %d%%" % [100 - int(round(model.player_damage_reduction * 100.0)), 100 - int(round(minf(0.55, model.player_damage_reduction + amount) * 100.0))]
++			return "DAMAGE TAKEN  %d%%  >  %d%%" % [100 - int(round(model.player_damage_reduction * 100.0)), 100 - int(round(minf(0.55, model.player_damage_reduction + amount) * 100.0))]
+@@ -2569 +2615 @@
+-			return "ALL TOOL DAMAGE  %d%%  →  %d%%" % [100 + int(round(model.player_damage_bonus * 100.0)), 100 + int(round(minf(0.60, model.player_damage_bonus + amount) * 100.0))]
++			return "ALL TOOL DAMAGE  %d%%  >  %d%%" % [100 + int(round(model.player_damage_bonus * 100.0)), 100 + int(round(minf(0.60, model.player_damage_bonus + amount) * 100.0))]
+@@ -2580 +2626 @@
+-			return "DAMAGE  %.0f  →  %.0f" % [float(weapon["damage"]), after_damage]
++			return "DAMAGE  %.0f  >  %.0f" % [float(weapon["damage"]), after_damage]
+@@ -2582 +2628 @@
+-			return "RANGE  %.0f  →  %.0f" % [float(weapon["range"]), float(weapon["range"]) * (1.0 + amount)]
++			return "RANGE  %.0f  >  %.0f" % [float(weapon["range"]), float(weapon["range"]) * (1.0 + amount)]
+@@ -2586 +2632 @@
+-			return "RELOAD  %.2f s  →  %.2f s" % [current_reload, next_reload]
++			return "RELOAD  %.2f s  >  %.2f s" % [current_reload, next_reload]
+@@ -2588 +2634 @@
+-			return "CRIT  %d%%  →  %d%%" % [int(model.crit_chance * 100.0), int(minf(0.75, model.crit_chance + amount) * 100.0)]
++			return "CRIT  %d%%  >  %d%%" % [int(model.crit_chance * 100.0), int(minf(0.75, model.crit_chance + amount) * 100.0)]
+@@ -2590 +2636 @@
+-			return "BURST  %d  →  %d" % [int(weapon["pellets"]), mini(10, int(weapon["pellets"]) + int(amount))]
++			return "BURST  %d  >  %d" % [int(weapon["pellets"]), mini(10, int(weapon["pellets"]) + int(amount))]
+@@ -2592 +2638 @@
+-			return "RICOCHET  %d  →  %d" % [int(weapon["ricochet"]), mini(4, int(weapon["ricochet"]) + int(amount))]
++			return "RICOCHET  %d  >  %d" % [int(weapon["ricochet"]), mini(4, int(weapon["ricochet"]) + int(amount))]
+@@ -2594 +2640 @@
+-			return "SCREEN EDGE BOUNCES  %d  →  %d" % [int(weapon["screen_bounces"]), mini(4, int(weapon["screen_bounces"]) + int(amount))]
++			return "SCREEN EDGE BOUNCES  %d  >  %d" % [int(weapon["screen_bounces"]), mini(4, int(weapon["screen_bounces"]) + int(amount))]
+@@ -2596 +2642 @@
+-			return "NAIL GUNS  %d  →  %d" % [1 + int(weapon["nailgun_copies"]), 1 + int(weapon["nailgun_copies"]) + int(amount)]
++			return "NAIL GUNS  %d  >  %d" % [1 + int(weapon["nailgun_copies"]), 1 + int(weapon["nailgun_copies"]) + int(amount)]
+@@ -2598 +2644 @@
+-			return "FIRE TRAIL  OFF  →  ON"
++			return "FIRE TRAIL  OFF  >  ON"
+@@ -2600 +2646 @@
+-			return "SPLASH RADIUS  %d  →  %d" % [int(weapon["splash"]), int(float(weapon["splash"]) + amount)]
++			return "SPLASH RADIUS  %d  >  %d" % [int(weapon["splash"]), int(float(weapon["splash"]) + amount)]
+@@ -2604 +2650 @@
+-			return "SWING ARC  %d°  →  %d°" % [int(130.0 + float(weapon["sweep_bonus"])), int(130.0 + float(weapon["sweep_bonus"]) + amount)]
++			return "SWING ARC  %d°  >  %d°" % [int(130.0 + float(weapon["sweep_bonus"])), int(130.0 + float(weapon["sweep_bonus"]) + amount)]
+@@ -2610,0 +2657,3 @@
++	if _portrait(view):
++		_draw_portrait_market(view)
++		return
+@@ -2742,0 +2792,3 @@
++	if _portrait(view):
++		_draw_portrait_settings(view)
++		return
+@@ -2770,0 +2823,3 @@
++	if _portrait(view):
++		_draw_portrait_result(view, false)
++		return
+@@ -2780,0 +2836,3 @@
++	if _portrait(view):
++		_draw_portrait_result(view, true)
++		return
+@@ -2787,0 +2846,5 @@
++	if _portrait(view):
++		var alpha := clampf(message_time / 0.35, 0.0, 1.0)
++		var y := 565.0 if mode == "play" and not paused else (165.0 if mode == "title" else view.y - 272.0)
++		_draw_badge(Rect2(54, y, view.x - 108, 78), screen_message, Color("#20273c", 0.96 * alpha), Color("#ffe4a0", alpha), 32)
++		return
+@@ -3049,0 +3113,148 @@
++
++func _portrait_offer_rect(view: Vector2, index: int) -> Rect2:
++	var height := minf(440.0, (view.y - 610.0) / 3.0)
++	var stride := height + 24.0
++	var top := 350.0 + maxf(0.0, (view.y - 610.0 - 3.0 * height) * 0.35)
++	return Rect2(44, top + stride * index, view.x - 88, height)
++
++func _portrait_offer_buy(card: Rect2) -> Rect2:
++	return Rect2(card.end.x - 320.0, card.end.y - 146.0, 294.0, 122.0)
++
++func _portrait_upgrade_tab(view: Vector2, index: int) -> Rect2:
++	var count: int = model.weapons.size() + 1
++	var width := (view.x - 88.0 - (count - 1) * 18.0) / count
++	return Rect2(44.0 + index * (width + 18.0), 201.0, width, 108.0)
++
++func _portrait_tool_rect(view: Vector2, index: int) -> Rect2:
++	var width := (view.x - 112.0) * 0.5
++	var height := minf(420.0, (view.y - 646.0) / 3.0)
++	return Rect2(44.0 + (index % 2) * (width + 24.0), 288.0 + floorf(index / 2.0) * (height + 20.0), width, height)
++
++func _draw_portrait_tool(view: Vector2, index: int) -> void:
++	var id := _menu_weapon_id(index)
++	var rect := _menu_card_rect(view, index)
++	var rarity: String = Model.WEAPON_RARITIES[id]
++	var edge := _rarity_color(rarity)
++	var unlocked: bool = model.unlocked_ids.has(id)
++	var equipped := id == selected_starter
++	_draw_panel(rect, Color("#29304e").lerp(edge, 0.19 if equipped else 0.06), edge, 5 if equipped else 3)
++	_label(rarity.to_upper(), rect.position + Vector2(26, 42), 28, edge)
++	var icon_size := minf(180.0, rect.size.y * 0.42)
++	_draw_icon(_weapon_texture(id), Vector2(rect.get_center().x, rect.get_center().y - 9), Vector2.ONE * icon_size, sin(clock * 2.0 + index) * 0.065, Color.WHITE if unlocked else Color("#bcb5cd"))
++	_portrait_fit_label(str(Rules.WEAPONS[id]["name"]), Vector2(rect.get_center().x, rect.end.y - 65), 36, Color("#fff1d2"), rect.size.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
++	var status := "EQUIPPED" if equipped else ("TAP TO EQUIP" if unlocked else ("%d / %d FRAGMENTS" % [model.weapon_fragments.get(id, 0), Model.FRAGMENT_REQUIREMENTS[id]]))
++	_draw_badge(Rect2(rect.position.x + 19, rect.end.y - 53, rect.size.x - 38, 42), status, edge, Color("#252338"), 28)
++
++func _draw_portrait_menu(view: Vector2, title: String, subtitle: String, accent: Color) -> void:
++	_draw_dim(view)
++	var frame := Rect2(20, 20, view.x - 40, view.y - 40)
++	_draw_panel(frame, Color("#292643"), accent, 4)
++	_label(title, Vector2(view.x * 0.5, 111), 67, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, frame.size.x - 70)
++	_label(subtitle, Vector2(view.x * 0.5, 168), 37, Color("#bce9d5"), HORIZONTAL_ALIGNMENT_CENTER, frame.size.x - 70)
++
++func _draw_portrait_upgrade(view: Vector2) -> void:
++	_draw_portrait_menu(view, "SCRAP SHOP", "%d SCRAP  /  LEVEL %d" % [model.scrap, model.level], Color("#ffd086"))
++	for index in range(model.weapons.size() + 1):
++		var rect := _upgrade_tab_rect(view, index)
++		var selected: bool = model.upgrade_is_player if index == 0 else (not model.upgrade_is_player and index - 1 == model.upgrade_weapon_index)
++		var tab_title := "SCRAPPER" if index == 0 else str(model.weapons[index - 1]["name"])
++		_draw_button(rect, "", Color("#77563e") if selected else Color("#38415b"), Color("#fff1d2"), 33)
++		_portrait_fit_label(tab_title, rect.get_center() + Vector2(0, 13), 37, Color("#fff1d2"), rect.size.x - 26, HORIZONTAL_ALIGNMENT_CENTER)
++	if _portrait_offer_rect(view, 0).position.y >= 470.0:
++		var stats := "PLAYER LV %d  /  %.0f MAX HP" % [model.player_upgrade_level, model.player_max_health]
++		if not model.upgrade_is_player and not model.weapons.is_empty():
++			var selected: Dictionary = model.weapons[model.upgrade_weapon_index]
++			stats = "TOOL LV %d  /  %.0f DAMAGE  /  %.2f s RELOAD" % [int(selected["level"]), model._weapon_damage(selected), float(selected["cooldown"])]
++		_draw_badge(Rect2(44, 337, view.x - 88, 85), stats, Color("#39415b"), Color("#bce9d5"), 36)
++	for index in range(model.offer_cards.size()):
++		_draw_portrait_upgrade_offer(view, index)
++	_draw_button(_reroll_rect(view), "REROLL  /  %d SCRAP" % model.upgrade_cost(2), Color("#467571"), Color("#fff1d2"), 37)
++	_draw_button(_skip_rect(view), "CONTINUE", Color("#ffc36b"), Color("#312540"), 52)
++
++func _draw_portrait_upgrade_offer(view: Vector2, index: int) -> void:
++	var rect := _upgrade_card_rect(view, index)
++	var card: Dictionary = model.offer_cards[index]
++	var elapsed := clock - roll_started
++	var stop_at := 0.48 + float(index) * 0.18
++	var bought: bool = card["bought"]
++	if not bought and elapsed >= 0.0 and elapsed < stop_at:
++		_draw_roll_card(rect, elapsed / stop_at, index)
++		return
++	var player := str(card.get("category", "weapon")) == "player"
++	var preview := _player_upgrade_preview_text(card) if player else _upgrade_preview_text(card, model.weapons[model.upgrade_weapon_index])
++	var icon: Texture2D = HERO if player else _weapon_texture(str(card["weapon_id"]))
++	var cost: int = model.upgrade_cost(int(card["cost"]))
++	var action := "BOUGHT" if bought else "BUY  %d" % cost
++	_draw_portrait_offer(rect, icon, str(card["rarity"]), str(card["name"]), str(card["description"]), preview, action, not bought and model.scrap >= cost, card_buy_flash[index])
++
++func _draw_portrait_market(view: Vector2) -> void:
++	_draw_portrait_menu(view, "BLACK MARKET", "%d SCRAP  /  WEAPON FRAGMENTS" % model.scrap, Color("#dfa7ff"))
++	if model.shop_options.is_empty():
++		_label("ALL TOOLS UNLOCKED!", view * Vector2(0.5, 0.5), 56, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, view.x - 100)
++	for index in range(model.shop_options.size()):
++		var id: String = model.shop_options[index]
++		var cost: int = model.upgrade_cost(model.fragment_cost(id))
++		var progress := "%d / %d FRAGMENTS" % [model.weapon_fragments.get(id, 0), Model.FRAGMENT_REQUIREMENTS[id]]
++		_draw_portrait_offer(_shop_card_rect(view, index), _weapon_texture(id), Model.WEAPON_RARITIES[id], str(Rules.WEAPONS[id]["name"]), "ONE WEAPON FRAGMENT", progress, "BUY  %d" % cost, model.scrap >= cost, 0.0)
++	_draw_button(_shop_continue_rect(view), "BACK TO THE ARENA", Color("#ffc36b"), Color("#312540"), 47)
++
++func _draw_portrait_offer(rect: Rect2, icon: Texture2D, rarity: String, title: String, detail: String, preview: String, action: String, can_buy: bool, flash: float) -> void:
++	var edge := _rarity_color(rarity)
++	var tint := Color("#343750").lerp(edge, 0.10 + flash * 0.30)
++	var icon_center := Vector2(rect.position.x + 118, rect.get_center().y)
++	draw_rect(rect.grow(5), Color(edge, (0.25 + 0.13 * sin(clock * 4.0)) if rarity in ["rare", "epic", "legendary"] else flash * 0.5), false, 7)
++	_draw_panel(rect, tint, edge, 4)
++	draw_circle(icon_center, 76, Color(edge, 0.17))
++	_draw_icon(icon, icon_center + Vector2(0, sin(clock * 3.5) * 6), Vector2.ONE * 144.0, sin(clock * 2.5) * 0.06)
++	var x := rect.position.x + 226
++	var copy_top := rect.position.y + clampf((rect.size.y - 250.0) * 0.34, 0.0, 80.0)
++	var text_width := rect.end.x - x - 24
++	var buy := _portrait_offer_buy(rect)
++	_label(rarity.to_upper(), Vector2(x, copy_top + 46), 29, edge, HORIZONTAL_ALIGNMENT_LEFT, text_width)
++	_portrait_fit_label(title, Vector2(x, copy_top + 96), 45, Color("#fff1d2"), text_width)
++	_portrait_fit_label(detail, Vector2(x, copy_top + 140), 34, Color("#c6d3e2"), buy.position.x - x - 20 if rect.size.y < 260 else text_width)
++	_portrait_fit_label(preview, Vector2(x, rect.end.y - 43), 34, Color("#abefd2"), buy.position.x - x - 20)
++	_draw_button(buy, "", Color("#ffc36b") if can_buy else Color("#556078"), Color("#322443"), 36)
++	if action != "BOUGHT":
++		_draw_icon(SCRAP_SPRITE, Vector2(buy.position.x + 46, buy.get_center().y), Vector2.ONE * 53.0)
++	_label(action, buy.get_center() + Vector2(19 if action != "BOUGHT" else 0, 14), 40, Color("#312442") if can_buy else Color("#fff1d2"), HORIZONTAL_ALIGNMENT_CENTER, 180)
++
++func _draw_portrait_settings(view: Vector2) -> void:
++	_draw_dim(view)
++	var panel := _settings_panel_rect(view)
++	_draw_panel(panel, Color("#292643"), Color("#ffd086"), 4)
++	_label("JUICE SETTINGS", Vector2(view.x * 0.5, panel.position.y + 106), 65, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, panel.size.x - 70)
++	for index in range(3):
++		const TITLES := ["KILL HITSTOP", "MULTI-HIT JUICE", "MULTI-KILL JUICE"]
++		var minus := _settings_minus_rect(view, index)
++		var value := "%d ms" % int(round(kill_freeze_seconds * 1000.0))
++		if index == 1:
++			value = "%d enemies" % combo_hit_threshold
++		elif index == 2:
++			value = "%d knockouts" % combo_kill_threshold
++		_draw_panel(Rect2(panel.position.x + 34, minus.position.y - 20, panel.size.x - 68, 157), Color("#333b55"), Color("#567280"), 2)
++		_label(TITLES[index], Vector2(panel.position.x + 64, minus.position.y + 47), 44, Color("#fff0cf"))
++		_label(value, Vector2(panel.position.x + 64, minus.position.y + 103), 40, Color("#bce9d5"))
++		_draw_button(minus, "-", Color("#475870"), Color.WHITE, 60)
++		_draw_button(_settings_plus_rect(view, index), "+", Color("#a16b40"), Color.WHITE, 60)
++	_draw_button(_settings_shake_rect(view), "SCREEN SHAKE  /  %s" % ("ON" if screen_shake_enabled else "OFF"), Color("#467571"), Color.WHITE, 46)
++	_draw_button(_settings_close_rect(view), "DONE", Color("#ffc36b"), Color("#312540"), 50)
++
++func _draw_portrait_result(view: Vector2, victory: bool) -> void:
++	_draw_dim(view)
++	var mid := view.x * 0.5
++	var panel := Rect2(44, view.y * 0.14, view.x - 88, view.y * 0.46 + 320.0)
++	_draw_panel(panel, Color("#362d48"), Color("#ffb686"), 4)
++	var hero_size := minf(250.0, view.y * 0.14)
++	_draw_icon(HERO if victory else ENEMY_SLUG, Vector2(mid, view.y * 0.25), Vector2.ONE * hero_size, sin(clock * 3.0) * 0.08)
++	_label("WASTELAND SURVIVED" if victory else "LUNCH BREAK OVER", Vector2(mid, view.y * 0.38), 62, Color("#fff0cf"), HORIZONTAL_ALIGNMENT_CENTER, panel.size.x - 70)
++	_label("WAVE %d  /  %d KNOCKOUTS" % [model.wave, model.total_kills], Vector2(mid, view.y * 0.46), 46, Color("#a8e1c9"), HORIZONTAL_ALIGNMENT_CENTER, panel.size.x - 80)
++	_label("%d SCRAP  /  %d GEMS" % [model.total_scrap_earned, model.total_gems_earned], Vector2(mid, view.y * 0.53), 42, Color("#ffe4a0"), HORIZONTAL_ALIGNMENT_CENTER, panel.size.x - 80)
++	if not victory:
++		_draw_button(_retry_rect(view), "ONE MORE RUN", Color("#ffc36b"), Color("#312540"), 49)
++	_draw_button(_title_rect(view), "BACK TO LOADOUT", Color("#475870"), Color.WHITE, 43)
++
++func _portrait_fit_label(text: String, anchor: Vector2, preferred: int, color: Color, width: float, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
++	var measured := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, preferred).x
++	var size := maxi(1, floori(preferred * minf(1.0, width / maxf(1.0, measured))))
++	_label(text, anchor, size, color, align, width)
