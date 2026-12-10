@@ -1,0 +1,72 @@
+--- a/game_root.gd
++++ b/game_root.gd
+@@ -70,0 +71,2 @@
++var desktop_web := false
++var arena_tiles: ImageTexture
+@@ -140,0 +143,5 @@
++	if OS.has_feature("web"):
++		desktop_web = bool(JavaScriptBridge.eval("matchMedia('(hover: hover) and (pointer: fine)').matches"))
++	if desktop_web:
++		arena_tiles = _make_arena_tiles()
++		texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+@@ -170,0 +178,2 @@
++	if desktop_web:
++		shader_material.set_shader_parameter("grain_strength", 0.0)
+@@ -1331,0 +1341,12 @@
++func _make_arena_tiles() -> ImageTexture:
++	var image := Image.new()
++	image.load_svg_from_string("""
++		<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
++			<path fill="#626f69" d="M0 0h192v192H0z"/>
++			<path fill="#6a7771" d="M0 0h96v96H0zM96 96h96v96H96z"/>
++			<path fill="none" stroke="#758078" stroke-width="2" d="m22 38 14-6m91 79 14-6m-20-71 14-6M33 140l14-6"/>
++			<g fill="#515d58"><circle cx="70" cy="22" r="2"/><circle cx="166" cy="118" r="2"/></g>
++		</svg>
++	""")
++	return ImageTexture.create_from_image(image)
++
+@@ -1350,15 +1371,19 @@
+-	var tile_size := 96
+-	var gx_start := int(floor(camera.x / float(tile_size))) * tile_size
+-	var gy_start := int(floor(camera.y / float(tile_size))) * tile_size
+-	for gy in range(gy_start, int(camera.y + view.y) + tile_size, tile_size):
+-		for gx in range(gx_start, int(camera.x + view.x) + tile_size, tile_size):
+-			if gx < -int(Rules.ARENA_HALF.x) or gx >= int(Rules.ARENA_HALF.x) or gy < -int(Rules.ARENA_HALF.y) or gy >= int(Rules.ARENA_HALF.y):
+-				continue
+-			var parity := int(abs(float(gx) / float(tile_size)) + abs(float(gy) / float(tile_size))) % 2
+-			var tile_color := Color("#6a7771") if parity == 0 else Color("#626f69")
+-			var screen_tile := Rect2(Vector2(float(gx), float(gy)) - camera, Vector2(tile_size, tile_size))
+-			draw_rect(screen_tile, tile_color)
+-			var scuff := Vector2(20.0 + float((gx * 13 + gy * 7) % 46), 24.0 + float((gy * 5 + gx * 11) % 48))
+-			draw_line(screen_tile.position + scuff, screen_tile.position + scuff + Vector2(14.0, -6.0), Color("#758078"), 2.0, true)
+-			if parity == 0:
+-				draw_circle(screen_tile.position + Vector2(70.0, 22.0), 2.0, Color("#515d58"))
++	if arena_tiles != null:
++		var texture_origin := Vector2(fposmod(arena.position.x, 192.0), fposmod(arena.position.y, 192.0))
++		draw_texture_rect_region(arena_tiles, screen_arena, Rect2(texture_origin, arena.size), Color.WHITE, false, false)
++	else:
++		var tile_size := 96
++		var gx_start := int(floor(camera.x / float(tile_size))) * tile_size
++		var gy_start := int(floor(camera.y / float(tile_size))) * tile_size
++		for gy in range(gy_start, int(camera.y + view.y) + tile_size, tile_size):
++			for gx in range(gx_start, int(camera.x + view.x) + tile_size, tile_size):
++				if gx < -int(Rules.ARENA_HALF.x) or gx >= int(Rules.ARENA_HALF.x) or gy < -int(Rules.ARENA_HALF.y) or gy >= int(Rules.ARENA_HALF.y):
++					continue
++				var parity := int(abs(float(gx) / float(tile_size)) + abs(float(gy) / float(tile_size))) % 2
++				var tile_color := Color("#6a7771") if parity == 0 else Color("#626f69")
++				var screen_tile := Rect2(Vector2(float(gx), float(gy)) - camera, Vector2(tile_size, tile_size))
++				draw_rect(screen_tile, tile_color)
++				var scuff := Vector2(20.0 + float((gx * 13 + gy * 7) % 46), 24.0 + float((gy * 5 + gx * 11) % 48))
++				draw_line(screen_tile.position + scuff, screen_tile.position + scuff + Vector2(14.0, -6.0), Color("#758078"), 2.0, true)
++				if parity == 0:
++					draw_circle(screen_tile.position + Vector2(70.0, 22.0), 2.0, Color("#515d58"))
+--- a/screen_fx.gdshader
++++ b/screen_fx.gdshader
+@@ -10,2 +10,5 @@
+-	float noise = fract(sin(dot(FRAGCOORD.xy + TIME * 35.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+-	float alpha = vignette_strength * edge + abs(noise) * grain_strength;
++	float alpha = vignette_strength * edge;
++	if (grain_strength > 0.0) {
++		float noise = fract(sin(dot(FRAGCOORD.xy + TIME * 35.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
++		alpha += abs(noise) * grain_strength;
++	}
