@@ -1,0 +1,5 @@
+--- a/game_root.gd
++++ b/game_root.gd
+@@ -2101 +2101 @@
+-	if mode != "play" or paused or not (touch_controls or _portrait(view)):
++	if mode != "play" or paused or (not desktop_web if OS.has_feature("web") else touch_controls):
